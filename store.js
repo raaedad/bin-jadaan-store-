@@ -1,6 +1,6 @@
 /* =====================================================================
    متجر بن جدعان | أكواد JS المخصصة (ملف واحد)
-   2) بطاقة إمكان في صفحة المنتج + تصحيح رقم التوثيق
+   2) بطاقة إمكان في صفحة المنتج
    3) المعرض: تحريك تلقائي على الجوال
    4) الفوتر: أكورديون «صفحات مهمة» على الجوال
    5) الأسئلة الشائعة: أكورديون
@@ -9,7 +9,7 @@
    ===================================================================== */
 
 
-/* ===================== 2) بطاقة إمكان + تصحيح رقم التوثيق في الفوتر ===================== */
+/* ===================== 2) بطاقة إمكان في صفحة المنتج ===================== */
 (function () {
   function addEmkanCard() {
     if (!/^\/products\/[^/]+\/?$/.test(location.pathname)) return;
@@ -30,18 +30,7 @@
     anchor.parentNode.insertBefore(card, anchor.nextSibling);
   }
 
-  function updateStoreVerification() {
-    var certificateUrl = 'https://eauthenticate.saudibusiness.gov.sa/certificate-details/';
-    var oldNumber = '000343969', newNumber = '0000343969';
-    var footer = document.querySelector('footer, [role="contentinfo"]');
-    var link = footer && footer.querySelector('a[href="' + certificateUrl + oldNumber + '"]');
-    var label = link && link.querySelector('div');
-    if (!label || label.textContent.trim() !== oldNumber) return;
-    label.textContent = newNumber;
-    link.href = certificateUrl + newNumber;
-  }
-
-  function init() { updateStoreVerification(); addEmkanCard(); }
+  function init() { addEmkanCard(); }
   if (typeof document === 'undefined') return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
 })();
