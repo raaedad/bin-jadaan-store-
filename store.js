@@ -1,6 +1,5 @@
 /* =====================================================================
    متجر بن جدعان | أكواد JS المخصصة (ملف واحد)
-   1) الرقم الضريبي وتوثيق التجارة في الفوتر
    2) بطاقة إمكان في صفحة المنتج + تصحيح رقم التوثيق
    3) المعرض: تحريك تلقائي على الجوال
    4) الفوتر: أكورديون «صفحات مهمة» على الجوال
@@ -8,57 +7,6 @@
    6) أيقونة الموقع في الفوتر
    7) اختيار تاريخ وفترة التوصيل في صفحة المنتج
    ===================================================================== */
-
-
-/* ===================== 1) الرقم الضريبي وتوثيق المتجر ===================== */
-(function () {
-  var records = [
-    { label: 'الرقم الضريبي', number: '100261182121427', logo: '' },
-    { label: 'شهادة توثيق التجارة الإلكترونية', number: '0000343969', logo: '' }
-  ];
-
-  function addStoreCredentials() {
-    var footer = document.querySelector('footer, [role="contentinfo"]');
-    var blockId = 'maraa-store-credentials';
-    if (!footer || document.getElementById(blockId)) return;
-
-    var block = document.createElement('section');
-    block.id = blockId;
-    block.dir = 'rtl';
-    block.setAttribute('aria-label', 'الرقم الضريبي وتوثيق المتجر');
-    block.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));' +
-      'gap:16px 32px;width:100%;max-width:780px;box-sizing:border-box;margin-inline:auto;padding:20px 12px;text-align:center';
-
-    records.forEach(function (r) {
-      var item = document.createElement('div');
-      item.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:12px';
-      if (r.logo) {
-        var img = document.createElement('img');
-        img.src = r.logo; img.alt = ''; img.width = 42; img.height = 42; img.style.objectFit = 'contain';
-        item.appendChild(img);
-      }
-      var details = document.createElement('div');
-      var title = document.createElement('div');
-      title.textContent = r.label;
-      var value = document.createElement('bdi');
-      value.dir = 'ltr'; value.textContent = r.number;
-      value.style.cssText = 'display:block;font-weight:600';
-      details.appendChild(title); details.appendChild(value);
-      item.appendChild(details);
-      block.appendChild(item);
-    });
-
-    var copyright = Array.prototype.slice.call(footer.querySelectorAll('p, small, span, div')).filter(function (e) {
-      return e.childElementCount === 0 && /جميع الحقوق|كافة الحقوق|حقوق النشر|©/.test(e.textContent);
-    })[0];
-    if (copyright) { var row = copyright.closest('p') || copyright; row.parentNode.insertBefore(block, row); }
-    else footer.insertBefore(block, footer.firstChild);
-  }
-
-  if (typeof document === 'undefined') return;
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addStoreCredentials, { once: true });
-  else addStoreCredentials();
-})();
 
 
 /* ===================== 2) بطاقة إمكان + تصحيح رقم التوثيق في الفوتر ===================== */
