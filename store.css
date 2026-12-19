@@ -10,6 +10,7 @@
    8) بطاقة المنتج على الجوال
    9) الأسئلة الشائعة
    10) الفوتر
+   11) شعار صفحة التحميل
    ملاحظة: تنسيق أزرار موعد التوصيل داخل store.js، فلا يحتاج شيئاً هنا.
    ===================================================================== */
 
@@ -396,4 +397,17 @@ body::before{
     max-height:400px;
     margin-top:10px !important;
   }
+}
+
+
+/* ===================== 11) شعار صفحة التحميل (أكبر) ===================== */
+#genius-preloader .genius-preloader-logo{
+  width:min(65vw, 300px) !important;
+  max-width:none !important;
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain;
+}
+@media (min-width:768px){
+  #genius-preloader .genius-preloader-logo{ width:380px !important; }
 }
