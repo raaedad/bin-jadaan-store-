@@ -4,7 +4,6 @@
    1) الخطوط
    2) الخلفية العامة
    3) قسم آراء العملاء
-   4) قسم المعرض (e60a…) على الجوال
    5) صفحة المنتج: عمود واحد على الجوال
    6) قسم الخريطة والعنوان
    7) تفاصيل البنر (hmln_ep)
@@ -164,29 +163,6 @@ body::before{
   [section-id="4223f776-cde3-459c-845a-76b70e3634d2"] article::before{ font-size:120px; }
   [section-id="4223f776-cde3-459c-845a-76b70e3634d2"] article p{ font-size:15px !important; }
   [section-id="4223f776-cde3-459c-845a-76b70e3634d2"] .embla__progress{ flex-basis:120px !important; width:120px !important; }
-}
-
-
-/* ===================== 4) قسم المعرض (e60a…) على الجوال: صورتان مع سحب أفقي ===================== */
-@media (max-width:767px){
-  [section-id="e60a714f-65ee-4f73-a6b1-c8d5dc55e6f4"] .hmln_gg_grid{
-    --gg-gap:12px;
-    display:flex !important;
-    flex-wrap:nowrap !important;
-    gap:var(--gg-gap) !important;
-    grid-template-columns:none !important;
-    overflow-x:auto;
-    scroll-snap-type:x mandatory;
-    scroll-behavior:smooth;
-    -webkit-overflow-scrolling:touch;
-    scrollbar-width:none;
-  }
-  [section-id="e60a714f-65ee-4f73-a6b1-c8d5dc55e6f4"] .hmln_gg_grid::-webkit-scrollbar{ display:none; }
-  [section-id="e60a714f-65ee-4f73-a6b1-c8d5dc55e6f4"] .hmln_gg_item{
-    flex:0 0 calc((100% - var(--gg-gap)) / 2) !important;
-    max-width:calc((100% - var(--gg-gap)) / 2) !important;
-    scroll-snap-align:start;
-  }
 }
 
 

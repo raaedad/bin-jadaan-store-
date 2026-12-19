@@ -1,7 +1,6 @@
 /* =====================================================================
    متجر بن جدعان | أكواد JS المخصصة (ملف واحد)
    2) بطاقة إمكان في صفحة المنتج
-   3) المعرض: تحريك تلقائي على الجوال
    4) الفوتر: أكورديون «صفحات مهمة» على الجوال
    5) الأسئلة الشائعة: أكورديون
    6) أيقونة الموقع في الفوتر
@@ -33,36 +32,6 @@
   function init() { addEmkanCard(); }
   if (typeof document === 'undefined') return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
-})();
-
-
-/* ===================== 3) المعرض (e60a…): تحريك تلقائي على الجوال ===================== */
-(function () {
-  var sel = '[section-id="e60a714f-65ee-4f73-a6b1-c8d5dc55e6f4"] .hmln_gg_grid';
-  function init() {
-    var grid = document.querySelector(sel);
-    if (!grid || window.innerWidth > 767) return;
-    var dir = getComputedStyle(grid).direction === 'rtl' ? -1 : 1;
-    var paused = false, resumeTimer;
-    function step() {
-      if (paused || window.innerWidth > 767) return;
-      var item = grid.querySelector('.hmln_gg_item');
-      if (!item) return;
-      var move = item.offsetWidth + 12;
-      var atEnd = Math.abs(grid.scrollLeft) + grid.clientWidth >= grid.scrollWidth - 5;
-      if (atEnd) grid.scrollTo({ left: 0, behavior: 'smooth' });
-      else grid.scrollBy({ left: move * dir, behavior: 'smooth' });
-    }
-    function pause() { paused = true; clearTimeout(resumeTimer); }
-    function resume() { clearTimeout(resumeTimer); resumeTimer = setTimeout(function () { paused = false; }, 4000); }
-    grid.addEventListener('touchstart', pause, { passive: true });
-    grid.addEventListener('touchend', resume, { passive: true });
-    grid.addEventListener('pointerdown', pause);
-    grid.addEventListener('pointerup', resume);
-    setInterval(step, 3000);
-  }
-  if (typeof document === 'undefined') return;
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
 
