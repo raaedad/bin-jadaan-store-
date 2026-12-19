@@ -1,0 +1,423 @@
+/* =====================================================================
+   متجر بن جدعان | CSS المخصص (مرتب)
+   الفهرس:
+   1) الخطوط
+   2) الخلفية العامة
+   3) قسم آراء العملاء
+   4) قسم المعرض (e60a…) على الجوال
+   5) صفحة المنتج: عمود واحد على الجوال
+   6) قسم الخريطة والعنوان
+   7) تفاصيل البنر (hmln_ep)
+   8) بطاقة المنتج على الجوال
+   9) الأسئلة الشائعة
+   10) الفوتر
+   ملاحظة: تنسيق أزرار موعد التوصيل داخل store.js، فلا يحتاج شيئاً هنا.
+   ===================================================================== */
+
+
+/* ===================== 1) الخطوط ===================== */
+@font-face{
+  font-family:"Thmanyah";
+  src:url("https://cdn.jsdelivr.net/gh/raaedad/maraa-fonts@main/thmanyahserifdisplay-Medium.woff2") format("woff2");
+  font-weight:500;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Thmanyah";
+  src:url("https://cdn.jsdelivr.net/gh/raaedad/maraa-fonts@main/thmanyahserifdisplay-Bold.woff2") format("woff2");
+  font-weight:700;
+  font-display:swap;
+}
+
+:root{ --font-sans:"Thmanyah", sans-serif; }
+
+/* النصوص الفرعية: Medium */
+body, p, a, li, label, input, button, textarea, select{
+  font-family:"Thmanyah", sans-serif !important;
+  font-weight:500;
+}
+/* العناوين: Bold */
+h1, h2, h3, h4, h5, h6, strong, b{
+  font-family:"Thmanyah", sans-serif !important;
+  font-weight:700 !important;
+}
+
+
+/* ===================== 2) الخلفية العامة ===================== */
+body{
+  position:relative;
+  z-index:0;
+  background-color:#FFFFFF !important;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:url("https://i.ibb.co/f3CdjKm/maraa-pattern-logo-medium-1920x1080.png");
+  background-repeat:repeat;
+  background-size:1920px 1080px;
+  background-position:top center;
+  opacity:.5;
+}
+@media (max-width:767px){
+  body::before{ background-size:1100px auto; }
+}
+
+
+/* ===================== 3) قسم آراء العملاء ===================== */
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"]{
+  background:linear-gradient(180deg,#FFFFFF 0%,#FBF3F2 100%);
+}
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] h2{
+  text-align:center !important;
+  font-size:30px !important;
+  font-weight:800 !important;
+  color:#1E1E1E !important;
+  position:relative;
+  padding-bottom:18px;
+  margin-bottom:10px !important;
+}
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] h2::after{
+  content:"";
+  position:absolute;
+  bottom:0; left:50%;
+  transform:translateX(-50%);
+  width:56px; height:4px;
+  border-radius:4px;
+  background:#B81D23;
+}
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] .embla__viewport{
+  padding:14px 4px 30px !important;
+  margin:-14px -4px -30px !important;
+}
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] article{
+  position:relative;
+  overflow:hidden;
+  background:#FFFFFF !important;
+  border:1px solid rgba(184,29,35,.10) !important;
+  border-radius:20px !important;
+  padding:30px 28px 26px !important;
+  box-shadow:0 12px 32px rgba(110,12,18,.07);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] article:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 40px rgba(110,12,18,.13);
+  border-color:rgba(184,29,35,.25) !important;
+}
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] article::before{
+  content:"”";
+  position:absolute;
+  top:-14px; left:22px;
+  font-family:Georgia, "Times New Roman", serif;
+  font-size:150px;
+  line-height:1;
+  color:#B81D23;
+  opacity:.10;
+  pointer-events:none;
+}
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] article::after{
+  content:"";
+  position:absolute;
+  bottom:0; right:28px;
+  width:44px; height:4px;
+  border-radius:4px 4px 0 0;
+  background:#B81D23;
+  transition:width .3s ease;
+}
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] article:hover::after{ width:90px; }
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] article .text-warning{
+  color:#B81D23 !important;
+  width:20px; height:20px;
+}
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] article [aria-label*="stars"]{ gap:3px !important; }
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] article p{
+  font-size:16px !important;
+  line-height:1.95 !important;
+  font-weight:500;
+  color:#2B2B2B !important;
+  margin:18px 0 6px !important;
+}
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] .embla__prev,
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] .embla__next,
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] .embla__progress + div{ display:none !important; }
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] .embla-wrapper > .flex{ justify-content:center !important; }
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] .embla__progress{
+  flex:0 0 180px !important;
+  width:180px !important;
+  height:4px !important;
+  margin:0 auto !important;
+  background:#EFDCDA !important;
+  border-radius:4px !important;
+  overflow:hidden;
+}
+[section-id="4223f776-cde3-459c-845a-76b70e3634d2"] .embla__progress-bar{
+  height:4px !important;
+  background:#B81D23 !important;
+  border-radius:4px !important;
+}
+@media (max-width:767px){
+  [section-id="4223f776-cde3-459c-845a-76b70e3634d2"] h2{ font-size:24px !important; }
+  [section-id="4223f776-cde3-459c-845a-76b70e3634d2"] article{ padding:24px 20px 22px !important; border-radius:16px !important; }
+  [section-id="4223f776-cde3-459c-845a-76b70e3634d2"] article::before{ font-size:120px; }
+  [section-id="4223f776-cde3-459c-845a-76b70e3634d2"] article p{ font-size:15px !important; }
+  [section-id="4223f776-cde3-459c-845a-76b70e3634d2"] .embla__progress{ flex-basis:120px !important; width:120px !important; }
+}
+
+
+/* ===================== 4) قسم المعرض (e60a…) على الجوال: صورتان مع سحب أفقي ===================== */
+@media (max-width:767px){
+  [section-id="e60a714f-65ee-4f73-a6b1-c8d5dc55e6f4"] .hmln_gg_grid{
+    --gg-gap:12px;
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    gap:var(--gg-gap) !important;
+    grid-template-columns:none !important;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  [section-id="e60a714f-65ee-4f73-a6b1-c8d5dc55e6f4"] .hmln_gg_grid::-webkit-scrollbar{ display:none; }
+  [section-id="e60a714f-65ee-4f73-a6b1-c8d5dc55e6f4"] .hmln_gg_item{
+    flex:0 0 calc((100% - var(--gg-gap)) / 2) !important;
+    max-width:calc((100% - var(--gg-gap)) / 2) !important;
+    scroll-snap-align:start;
+  }
+}
+
+
+/* ===================== 5) صفحة المنتج: عمود واحد على الجوال ===================== */
+@media (max-width:767px){
+  .grid.grid-cols-2.gap-4.md\:contents{ grid-template-columns:1fr !important; }
+}
+
+
+/* ===================== 6) قسم الخريطة والعنوان ===================== */
+[section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .tp-title-section{
+  text-align:center !important;
+  margin-bottom:28px !important;
+}
+[section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .tp-title-section h3,
+[section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .tp-title-section p{
+  font-family:"Thmanyah", sans-serif !important;
+}
+/* خط Mada يطغى على Thmanyah هنا كما كان في الكود الأصلي */
+.tp-address-map .tp-title-section h3,
+.tp-address-map .tp-title-section p{
+  font-family:'Mada', sans-serif !important;
+}
+[section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .tp-title-section h3{
+  font-size:30px !important;
+  font-weight:800 !important;
+  color:#1E1E1E !important;
+  position:relative;
+  padding-bottom:18px;
+  margin:0 0 12px !important;
+}
+[section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .tp-title-section h3::after{
+  content:"";
+  position:absolute;
+  bottom:0; left:50%;
+  transform:translateX(-50%);
+  width:56px; height:4px;
+  border-radius:4px;
+  background:#B81D23;
+}
+[section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .tp-title-section p{
+  font-size:17px !important;
+  font-weight:500 !important;
+  color:#6B6B6B !important;
+  margin:0 !important;
+}
+[section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .address-map{
+  position:relative;
+  max-width:1100px;
+  margin:0 auto;
+  padding:10px;
+  background:#FFFFFF;
+  border:1px solid rgba(184,29,35,.14);
+  border-radius:26px;
+  box-shadow:0 18px 44px rgba(110,12,18,.10);
+  overflow:hidden;
+}
+[section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .address-map iframe{
+  display:block;
+  width:100% !important;
+  height:430px !important;
+  border-radius:18px;
+  filter:grayscale(.45) contrast(1.05);
+  transition:filter .4s ease;
+}
+[section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .address-map:hover iframe{ filter:none; }
+[section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .address-map::after{
+  content:"";
+  position:absolute;
+  top:26px; right:26px;
+  width:58px; height:58px;
+  border-radius:50%;
+  background:#B81D23 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/28px no-repeat;
+  box-shadow:0 10px 24px rgba(110,12,18,.35);
+  pointer-events:none;
+}
+@media (max-width:767px){
+  [section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .tp-title-section h3{ font-size:24px !important; }
+  [section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .address-map{ padding:6px; border-radius:18px; }
+  [section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .address-map iframe{
+    filter:none !important;
+    width:100% !important;
+    min-width:100% !important;
+    max-width:100% !important;
+    height:320px !important;
+    border-radius:13px;
+    transform:translateZ(0);
+  }
+  [section-id="3670a32e-9f32-4184-b121-c6132e0ba763"] .address-map::after{
+    width:46px; height:46px;
+    top:18px; right:18px;
+    background-size:22px;
+  }
+}
+
+
+/* ===================== 7) تفاصيل البنر (hmln_ep) ===================== */
+.hmln_ep_details h3{
+  font-size:1.5rem;
+  font-weight:bold;
+  margin-bottom:.5rem;
+  text-shadow:2px 2px 8px rgba(0,0,0,.7);
+  opacity:0;
+}
+
+
+/* ===================== 8) بطاقة المنتج على الجوال (أقصر) ===================== */
+@media (max-width:767px){
+  .product-hosam-item{ gap:8px !important; }
+  .product-hosam-item > a.aspect-square{
+    aspect-ratio:1 / 0.86 !important;
+    background:#FFFFFF;
+  }
+  .product-hosam-item > a.aspect-square img{ object-fit:contain !important; }
+  .product-hosam-item .hosam-install-badge{ margin:0 !important; }
+  .product-hosam-item > .flex-1{
+    gap:4px !important;
+    padding:0 4px !important;
+  }
+  .product-hosam-item .hosam-card-cart-btn{
+    height:40px !important;
+    min-height:0 !important;
+    padding-top:0 !important;
+    padding-bottom:0 !important;
+  }
+}
+
+
+/* ===================== 9) الأسئلة الشائعة ===================== */
+/* بطاقات أصغر */
+[section-id="5d86496b-65d7-4f24-a863-a0048264a9fc"]{
+  --hmln-faq-icon-size:26px !important;
+  --hmln-faq-question-font-size:14px !important;
+}
+[section-id="5d86496b-65d7-4f24-a863-a0048264a9fc"] .hmln_faq_grid{ gap:10px !important; }
+[section-id="5d86496b-65d7-4f24-a863-a0048264a9fc"] .hmln_faq_card{
+  margin:0 !important;
+  border-radius:14px !important;
+}
+[section-id="5d86496b-65d7-4f24-a863-a0048264a9fc"] .hmln_faq_toggle{
+  padding:13px 16px !important;
+  min-height:0 !important;
+}
+/* القسم كامل أكورديون (يحتاج كود JS يضيف mr-faq و is-open) */
+[section-id="5d86496b-65d7-4f24-a863-a0048264a9fc"].mr-faq .hmln_faq_header{
+  cursor:pointer;
+  user-select:none;
+}
+[section-id="5d86496b-65d7-4f24-a863-a0048264a9fc"].mr-faq .hmln_faq_title{
+  display:inline-flex !important;
+  align-items:center;
+  gap:12px;
+}
+[section-id="5d86496b-65d7-4f24-a863-a0048264a9fc"].mr-faq .hmln_faq_title::after{
+  content:"";
+  width:10px; height:10px;
+  border-left:2.5px solid #B81D23;
+  border-bottom:2.5px solid #B81D23;
+  transform:translateY(-4px) rotate(-45deg);
+  transition:transform .3s ease;
+}
+[section-id="5d86496b-65d7-4f24-a863-a0048264a9fc"].mr-faq.is-open .hmln_faq_title::after{
+  transform:translateY(2px) rotate(135deg);
+}
+[section-id="5d86496b-65d7-4f24-a863-a0048264a9fc"].mr-faq .hmln_faq_grid{
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  margin-top:0 !important;
+  transition:max-height .45s ease, opacity .3s ease, margin .3s ease;
+}
+[section-id="5d86496b-65d7-4f24-a863-a0048264a9fc"].mr-faq.is-open .hmln_faq_grid{
+  max-height:2000px;
+  opacity:1;
+  margin-top:20px !important;
+}
+
+
+/* ===================== 10) الفوتر ===================== */
+/* الكمبيوتر: محاذاة من اليمين */
+@media (min-width:768px){
+  #footer > .theme-container > .grid > div,
+  #footer > .theme-container > .grid .grid > div{ text-align:right !important; }
+  #footer > .theme-container > .grid > div:first-child img{ margin-inline:0 !important; }
+  #footer > .theme-container > .grid > div:first-child h3{ text-align:right !important; }
+  #footer > .theme-container > .grid > div:first-child .flex.justify-center,
+  #footer > .theme-container > .grid > div:last-child ul{ justify-content:flex-start !important; }
+  #footer > .theme-container > .grid h3{
+    font-size:16px !important;
+    font-weight:700 !important;
+    margin-bottom:14px !important;
+  }
+  #footer > .theme-container > .grid .grid ul a{
+    display:inline-block;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  #footer > .theme-container > .grid .grid ul a:hover{
+    opacity:.75;
+    transform:translateX(-4px);
+  }
+}
+
+/* الجوال: أكورديون «صفحات مهمة» (يحتاج كود JS يضيف mr-acc و is-open) */
+@media (max-width:767px){
+  #footer .grid.grid-cols-2{ grid-template-columns:1fr !important; }
+  #footer .mr-acc{ text-align:center !important; }
+  #footer .mr-acc > h3{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin:0 !important;
+    cursor:pointer;
+    user-select:none;
+  }
+  #footer .mr-acc > h3::after{
+    content:"";
+    width:8px; height:8px;
+    border-left:2px solid currentColor;
+    border-bottom:2px solid currentColor;
+    transform:translateY(-3px) rotate(-45deg);
+    transition:transform .3s ease;
+  }
+  #footer .mr-acc.is-open > h3::after{ transform:translateY(2px) rotate(135deg); }
+  #footer .mr-acc > ul{
+    max-height:0;
+    overflow:hidden;
+    margin:0 !important;
+    transition:max-height .35s ease, margin .35s ease;
+  }
+  #footer .mr-acc.is-open > ul{
+    max-height:400px;
+    margin-top:10px !important;
+  }
+}
