@@ -476,7 +476,7 @@
       if (df.value !== v) setNativeValue(df, v);
       hideOriginal(df);
     }
-    var wf = $(S.windowField);
+    var wf = findWindowField(df);
     if (wf && wf !== df) {
       var w = CONFIG.WINDOWS.filter(function (x) { return x.id === winId; })[0];
       if (wf.tagName === 'SELECT') {
@@ -494,10 +494,34 @@
       hideOriginal(wf);
     }
   }
+  // قائمة الفترة: أولاً بالمحدد، ثم أي قائمة فيها خيارا الفترتين معاً (حتى لا نلمس قائمة التغليف أو التقطيع)
+  function optionMatches(sel, w) {
+    return $$('option', sel).some(function (o) {
+      var t = (o.textContent || '') + ' ' + o.value;
+      return w.optionMatch.every(function (k) { return t.indexOf(k) !== -1; });
+    });
+  }
+  function isWindowSelect(sel) {
+    return CONFIG.WINDOWS.every(function (w) { return optionMatches(sel, w); });
+  }
+  function findWindowField(df) {
+    var wf = $(S.windowField);
+    if (wf && wf !== df && (wf.tagName !== 'SELECT' || isWindowSelect(wf))) return wf;
+    return $$('select').filter(function (x) { return !el.root.contains(x) && isWindowSelect(x); })[0] || null;
+  }
+  function controlsIn(n) {
+    return $$('input, select, textarea', n).filter(function (c) { return c.type !== 'hidden'; }).length;
+  }
   function hideOriginal(field) {
     if (!CONFIG.HIDE_ORIGINAL_FIELDS) return;
-    var box = field.closest(S.fieldWrapper) || field;
-    if (box.contains(el.root)) box = field;
+    var box = field.closest(S.fieldWrapper);
+    if (!box || box.contains(el.root) || controlsIn(box) > 1) {
+      // اصعد من الحقل ما دام الأب يحوي هذا الحقل وحده، ليختفي العنوان معه
+      box = field;
+      while (box.parentElement && box.parentElement !== document.body &&
+             !box.parentElement.contains(el.root) && !box.parentElement.matches(S.form) &&
+             controlsIn(box.parentElement) <= 1) box = box.parentElement;
+    }
     box.classList.add('bj-hidden-field');
   }
 
